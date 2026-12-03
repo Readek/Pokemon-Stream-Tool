@@ -28,6 +28,12 @@ export const lang = {
     deleteCatchButtTitle : "Borrar captura",
     addCatchButtTitle : "Añadir nueva captura",
 
+    sendCatchToTeam : "⮕ Equipo",
+    sendCatchToTeamTitle : "Envía este pokemon al equipo actual",
+
+    sendCatchToTeamFull : "Tu equipo está lleno",
+    sendCatchToTeamSent : "Pokemon añadido a tu equipo",
+
     deleteCatchesButtTitle : "Quita todas las capturas guardadas",
     deleteCatchesButt : "Borrar todas",
     confModalTitleClearCatches : "¿Borrar capturas?",

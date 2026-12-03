@@ -28,6 +28,12 @@ export const lang = {
     deleteCatchButtTitle : "Delete catch",
     addCatchButtTitle : "Add new catch",
 
+    sendCatchToTeam : "⮕ Team",
+    sendCatchToTeamTitle : "Sends this Pokemon to your current team",
+
+    sendCatchToTeamFull : "Your team is full",
+    sendCatchToTeamSent : "Pokemon added to your team",
+
     deleteCatchesButtTitle : "Deletes all currently stored catches",
     deleteCatchesButt : "Delete all catches",
     confModalTitleClearCatches : "Delete all catches?",

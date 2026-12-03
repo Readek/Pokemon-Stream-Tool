@@ -1,5 +1,7 @@
 import { getLocalizedText } from "../../Utils/Language.mjs";
+import { displayNotif } from "../Notifications.mjs";
 import { Pokemon } from "../Pokemon.mjs";
+import { addTeamPokemon, pokemons } from "../Team/TeamPokemons.mjs";
 import { deleteCatch } from "./Catches.mjs";
 
 const catchesDiv = document.getElementById("catchesDiv")
@@ -29,6 +31,10 @@ export class Catch extends Pokemon {
             this.setNickName(data.nickname);
             this.setShiny(data.shiny);
         }
+
+        // send to team button
+        this.toTeamButt = this.el.getElementsByClassName('catchesSendToTeamButt')[0];
+        this.toTeamButt.addEventListener("click", () => {this.sendToTeam()});
 
         // but what if the pokemon wants to be free
         this.deletButt = this.el.getElementsByClassName('deletePokeButt')[0];
@@ -67,11 +73,36 @@ export class Catch extends Pokemon {
                 <img class="pokeShinyIcon" src="Assets/Shiny Icon.png" alt="">
             </button>
 
+            <button class="catchesSendToTeamButt" locText="sendCatchToTeam" locTitle="sendCatchToTeamTitle" title="${getLocalizedText("sendCatchToTeamTitle")}">
+                ${getLocalizedText("sendCatchToTeam")}
+            </button>
+
         `);
 
         // add it to the GUI
         catchesDiv.appendChild(element);
         return element;
+
+    }
+
+    /** Sends this pokemon to the current player team for quick manual access */
+    sendToTeam() {
+
+        if (pokemons.length >= 6) {
+            displayNotif(getLocalizedText("sendCatchToTeamFull"));
+        } else {
+
+            addTeamPokemon();
+
+            pokemons.at(-1).setSpecies(this.getSpecies());
+            pokemons.at(-1).setNickName(this.getNickName());
+            pokemons.at(-1).setForm(this.getForm());
+            pokemons.at(-1).setGender(this.getGender());
+            pokemons.at(-1).setShiny(this.getShiny());
+
+            displayNotif(getLocalizedText("sendCatchToTeamSent"));
+
+        }
 
     }
 

@@ -271,6 +271,28 @@ button:hover {
   gap: 5px;
 }
 
+.catchesSendToTeamButt {
+  outline: none;
+  height: 30px;
+  color: var(--text2);
+  background: var(--bg4);
+  border: 1px solid var(--focused);
+  transition: border-color 100ms;
+  padding: 0px 4px 0px 5px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+.catchesSendToTeamButt:hover, .catchesSendToTeamButt:focus-visible {
+  border-color: var(--selected);
+}
+.catchesSendToTeamButt:active {
+  background-color: var(--bg2);
+}
+
 .catchButt {
   font-family: "Roboto-Medium";
   border: solid 2px var(--focused);
