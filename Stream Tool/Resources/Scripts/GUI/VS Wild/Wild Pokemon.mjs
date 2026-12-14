@@ -8,6 +8,7 @@ import { playerStats } from "../Player/Stats.mjs";
 import { updatePlayer } from "../Player/Update Player.mjs";
 import { Pokemon } from "../Pokemon.mjs";
 
+const deletButt = document.getElementById('wildPokeDelet');
 const infoDiv = document.getElementById("vsWildBotRow");
 const sendInp = document.getElementById("vsWildNickInput");
 const sendBut = document.getElementById("sendCatchButt");
@@ -68,6 +69,9 @@ class WildPokemon extends Pokemon {
         this.#abilityText1 = document.getElementById("vsWildAbility1");
         this.#abilityTextH = document.getElementById("vsWildAbilityH");
 
+        // clear poke button
+        deletButt.addEventListener("click", () => {this.clear()})
+
         // send poke to catches listener
         sendBut.addEventListener("click", () => {this.#sendCatch()})
 
@@ -78,10 +82,8 @@ class WildPokemon extends Pokemon {
      * @param {String} name - Name of the pokemon
      */
     setSpecies(name) {
-
         super.setSpecies(name);
-        if (name) this.displayWildStats();
-
+        this.displayWildStats();
     }
 
     /** Shows or hides stats and info about selected pokemon */
@@ -91,10 +93,12 @@ class WildPokemon extends Pokemon {
             infoDiv.style.display = "flex";
             sendBut.parentElement.style.display = "flex";
             this.#fillInfo();
+            deletButt.style.display = "flex";
         } else {
             // hide them stats
             infoDiv.style.display = "none";
             sendBut.parentElement.style.display = "none";
+            deletButt.style.display = "none";
         }
     }
 

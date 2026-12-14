@@ -1004,6 +1004,7 @@ button:hover {
 /* VS Wild encounter stuff */
 .vsWildTopRow {
   display: flex;
+  align-items: center;
   gap: 5px;
 }
 
