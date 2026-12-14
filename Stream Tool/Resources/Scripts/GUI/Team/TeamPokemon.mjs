@@ -128,7 +128,7 @@ export class TeamPokemon extends Pokemon {
     /** @param {String} name - Name of the pokemon */
     setSpecies(name) {
         // if enemy
-        if (this.enemy && name != "None" && current.autoStatus) {
+        if (this.enemy && current.autoStatus) {
             this.hideRevealInfo(true);
         }
         super.setSpecies(name);

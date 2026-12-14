@@ -209,7 +209,7 @@ async function autoUpdateData(firstLoop) {
             // a tiny wait just in case
             await new Promise(resolve => setTimeout(resolve, 100));
 
-            wildEncounter.setSpecies("None");
+            wildEncounter.setSpecies();
             updateWildEnc();
 
         }

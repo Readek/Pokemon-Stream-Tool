@@ -29,6 +29,7 @@ export class Pokemon {
     #pokeImgs = {};
     /** @type {IconCoords} */
     #iconCoords = {};
+    #firstBoot = true; // Just to get through first time comparing "undefined"
 
     /** @protected {HTMLElement} */
     el;
@@ -61,8 +62,8 @@ export class Pokemon {
             pokeFinder.setSpeciesFocus();
         });
 
-        // also set an initial pokemon value
-        this.setSpecies("None");
+        // also set initial pokemon values
+        this.setSpecies();
 
         // set toggle click listeners
         this.genderButt.addEventListener("click", () => {this.#swapGender()});
@@ -72,6 +73,8 @@ export class Pokemon {
         this.formSel.addEventListener("change", () => {
             this.setForm(this.formSel.value, true)
         });
+
+        this.#firstBoot = false;
 
     }
 
@@ -103,7 +106,7 @@ export class Pokemon {
     setSpecies(name, force) {
 
         // if this is the same poke as we already got, dont bother
-        if (this.speciesName == name && !force) return;
+        if (this.speciesName == name && !force && !this.#firstBoot) return;
 
         this.speciesName = name;
 
@@ -114,7 +117,7 @@ export class Pokemon {
         this.formSel.replaceChildren();
 
         // if we select none, just display nothin
-        if (!name || name == "None") {
+        if (!name) {
 
             this.#isNone = true;
             this.pokeSel.children[1].textContent = "";
@@ -131,16 +134,19 @@ export class Pokemon {
 
         } else {
 
-            this.#isNone = false;
-
-            // this will fetch us all the data we will ever need
-            this.#pokeData = dexData.pkmnSpecies.get(name);
-            // if this poke does not exist, force "None"
-            if(!this.#pokeData){
+            try {
+                // this will fetch us all the data we will ever need
+                this.#pokeData = dexData.pkmnSpecies.get(name);
+            } catch (error) {
+                // we code a trycatch here because the pkmn library kinda blows up
+                // when given an invalid species name, so we handle it ourselves
                 console.log(`Something went wrong: "${name}" is not a valid species name.`);
-                this.setSpecies("None");
+                this.setSpecies();
                 return;
             }
+            
+            this.#isNone = false;
+
             // only the base species has data about forms
             this.#baseFormPokeData = dexData.pkmnSpecies.get(this.#pokeData.baseSpecies);
 

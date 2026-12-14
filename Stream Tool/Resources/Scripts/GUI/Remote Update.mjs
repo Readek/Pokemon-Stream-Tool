@@ -128,7 +128,7 @@ export async function updateGUI(data, noNotif) {
                 wildEncounter.setShiny(data.pokemons[i].shiny);
             }
         } else {
-            wildEncounter.setSpecies("None");
+            wildEncounter.setSpecies();
         }
 
     }
